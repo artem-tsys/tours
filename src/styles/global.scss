@@ -1,0 +1,63 @@
+@import "./normalize.scss";
+@import "./variables.scss";
+@import "./mixins.scss";
+
+
+html {
+  font-size: $base-font-size;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-sans;
+  font-size: 1rem;
+  line-height: $base-line-height;
+  color: $color-text;
+  background: $color-bg;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root, #__next {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-weight: $heading-font-weight;
+}
+
+a {
+  color: $color-links;
+  text-decoration: none;
+  &:hover, &:focus {
+    text-decoration: underline;
+  }
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  border: 1px solid rgba(16,24,40,0.08);
+  padding: 0;
+  border-radius: 0;
+  outline: none;
+
+  &:focus {
+    box-shadow: 0 0 0 4px rgba(11,116,255,0.08);
+  }
+}
+
