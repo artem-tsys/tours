@@ -1,19 +1,19 @@
-@import "./normalize.scss";
-@import "./variables.scss";
-@import "./mixins.scss";
+@use "./normalize.scss";
+@use "./variables.scss";
+@use "./mixins.scss";
 
 
 html {
-  font-size: $base-font-size;
+  font-size: variables.$base-font-size;
   box-sizing: border-box;
 }
 
 body {
-  font-family: $font-sans;
+  font-family: variables.$font-sans;
   font-size: 1rem;
-  line-height: $base-line-height;
-  color: $color-text;
-  background: $color-bg;
+  line-height: variables.$base-line-height;
+  color: variables.$color-text;
+  background: variables.$color-bg;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -25,11 +25,11 @@ body {
 
 h1, h2, h3, h4, h5 {
   margin: 0;
-  font-weight: $heading-font-weight;
+  font-weight: variables.$heading-font-weight;
 }
 
 a {
-  color: $color-links;
+  color: variables.$color-links;
   text-decoration: none;
   &:hover, &:focus {
     text-decoration: underline;

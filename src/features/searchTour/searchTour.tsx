@@ -1,0 +1,63 @@
+import type { FormEvent } from 'react';
+import { useCallback, useRef } from 'react';
+import { Button } from "../../components/Button/Button.tsx";
+import Dropdown from '../../components/Dropdown/Dropdown';
+import Input from '../../components/Input/Input';
+import GeoOptions from './DropdownContent/DropdownGeoContent';
+import type { Geo } from '../../types/geo';
+import useSearchStore from '../../store/searchStore.ts';
+import getGeoByType from "./helpers/getGeoByType.ts";
+import styles from './searchTour.module.scss';
+
+export function SearchTour() {
+	const search = useSearchStore((s) => s.search);
+	const geo = useSearchStore((s) => s.geo);
+	const selected = useSearchStore((s) => s.selected);
+	const setGeo = useSearchStore((s) => s.setGeo);
+	const setSearch = useSearchStore((s) => s.setSearch);
+	const setSelect = useSearchStore((s) => s.setSelect);
+
+	const refInput = useRef<HTMLInputElement>(null);
+	
+	const handleFocus = useCallback(() => {
+		getGeoByType(selected, search).then(setGeo)
+	}, [selected, search, setGeo]);
+	
+	const handleChange = useCallback((value: string) => {
+		void setSearch(value);
+	}, [setSearch]);
+
+	const handleSelect = useCallback((item: Geo) => {
+		setSelect(item);
+		if (refInput.current) refInput.current.blur();
+	}, [setSelect]);
+
+	const handleSubmit = (e: FormEvent) => {
+		e.preventDefault();
+	};
+
+	return (
+		<form onSubmit={handleSubmit} className={styles["search-form"]}>
+			<Dropdown<Geo>
+				value={search}
+				onChange={handleChange}
+				onSelect={handleSelect}
+				onFocus={handleFocus}
+				renderInput={(props) => (
+					<Input
+						ref={refInput}
+						type="text"
+						name="search"
+						ariaLabel="Пошук напрямку"
+						placeholder="Куди хочете поїхати?"
+						value={props.value}
+						onFocus={props.onFocus}
+						onChange={props.onChange}
+					/>
+				)}
+				renderOptions={(props) => <GeoOptions values={geo} onSelect={props.onSelect} />}
+			/>
+			<Button type={'submit'} >Знайти</Button>
+		</form>
+	);
+}

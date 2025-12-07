@@ -1,0 +1,8 @@
+import * as mockApi from './api';
+
+export const http = {
+	getCountries: mockApi.getCountries,
+	searchGeo: mockApi.searchGeo,
+	getHotels: mockApi.getHotels,
+}
+
