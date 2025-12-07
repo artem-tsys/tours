@@ -8,7 +8,8 @@ interface Props {
 }
 
 export default function DropdownGeoContent({ values, onSelect }: Props) {
-    return (
+  if (!values.length) return 'нічого не знайдено';
+	return (
       <>
         {values.map((item) => (
           <div

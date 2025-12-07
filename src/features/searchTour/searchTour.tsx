@@ -6,10 +6,11 @@ import Input from '../../components/Input/Input';
 import GeoOptions from './DropdownContent/DropdownGeoContent';
 import type { Geo } from '../../types/geo';
 import useSearchStore from '../../store/searchStore.ts';
+import { getCountyId } from "./helpers/getCountyId.ts";
 import getGeoByType from "./helpers/getGeoByType.ts";
 import styles from './searchTour.module.scss';
 
-export function SearchTour() {
+export function SearchTour({ onSubmit }: { onSubmit: (countryId: string) => Promise<void> }) {
 	const search = useSearchStore((s) => s.search);
 	const geo = useSearchStore((s) => s.geo);
 	const selected = useSearchStore((s) => s.selected);
@@ -32,32 +33,38 @@ export function SearchTour() {
 		if (refInput.current) refInput.current.blur();
 	}, [setSelect]);
 
-	const handleSubmit = (e: FormEvent) => {
+	const handleSubmit = async (e: FormEvent) => {
 		e.preventDefault();
+		if (!selected) return;
+		
+		const countryId = getCountyId(selected);
+		if (!countryId) return;
+		
+		await onSubmit(countryId)
 	};
-
+	
 	return (
-		<form onSubmit={handleSubmit} className={styles["search-form"]}>
-			<Dropdown<Geo>
-				value={search}
-				onChange={handleChange}
-				onSelect={handleSelect}
-				onFocus={handleFocus}
-				renderInput={(props) => (
-					<Input
-						ref={refInput}
-						type="text"
-						name="search"
-						ariaLabel="Пошук напрямку"
-						placeholder="Куди хочете поїхати?"
-						value={props.value}
-						onFocus={props.onFocus}
-						onChange={props.onChange}
-					/>
-				)}
-				renderOptions={(props) => <GeoOptions values={geo} onSelect={props.onSelect} />}
-			/>
-			<Button type={'submit'} >Знайти</Button>
-		</form>
+			<form onSubmit={handleSubmit} className={styles["search-form"]}>
+				<Dropdown<Geo>
+					value={search}
+					onChange={handleChange}
+					onSelect={handleSelect}
+					onFocus={handleFocus}
+					renderInput={(props) => (
+						<Input
+							ref={refInput}
+							type="text"
+							name="search"
+							ariaLabel="Пошук напрямку"
+							placeholder="Куди хочете поїхати?"
+							value={props.value}
+							onFocus={props.onFocus}
+							onChange={props.onChange}
+						/>
+					)}
+					renderOptions={(props) => <GeoOptions values={geo} onSelect={props.onSelect} />}
+				/>
+				<Button type={'submit'} >Знайти</Button>
+			</form>
 	);
 }

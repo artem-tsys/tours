@@ -20,6 +20,7 @@ body {
 }
 
 #root, #__next {
+  display: flex;
   min-height: 100vh;
 }
 

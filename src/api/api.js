@@ -324,7 +324,7 @@ export const startSearchPrices = (countryID) => {
 export const getSearchPrices = (token) => {
   const search = db.getSearch(token);
 
-  if (!search) {
+  if (search) {
     const error = {
       code: 404,
       error: true,

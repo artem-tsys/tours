@@ -17,6 +17,7 @@ const useSearchStore = create<SearchState>((set) => ({
 	search: '',
 	geo: [],
 	selected: null,
+	priceOffer: [],
 
 	setGeo: (value) => {
 		set({
