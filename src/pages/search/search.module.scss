@@ -1,7 +1,9 @@
+@use "../../styles/variables" as vars;
+
 .container {
   display: grid;
   grid-template-columns: minmax(200px, 30%) minmax(0, 1fr);
-  padding: var(--offset-lg);
+  padding: vars.$space-lg;
   flex: 1;
 }
 

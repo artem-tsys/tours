@@ -1,10 +1,12 @@
 import type { Hotel } from "../../types/geo.ts";
 import type { PriceOffer } from "../../types/price.ts";
 
-export type Offer = Pick<PriceOffer, 'amount' | 'currency' | 'startDate' | 'endDate'> & { cityName: string, countryName: string, hotelName: string, hotelImg: string };
+export type Offer = Pick<PriceOffer, 'id' | 'amount' | 'currency' | 'startDate' | 'endDate' | 'hotelID'> & { cityName: string, countryName: string, hotelName: string, hotelImg: string };
 
 export const OfferAdapter = (tour: PriceOffer, hotel: Hotel): Offer => {
 	return {
+		id: tour.id,
+		hotelID: tour.hotelID,
 		amount: tour.amount,
 		currency: tour.currency,
 		startDate: tour.startDate,

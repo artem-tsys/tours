@@ -1,0 +1,63 @@
+@use "../../styles/variables" as vars;
+
+.container { padding: vars.$space-lg; }
+.card {
+  max-width: 1200px;
+  margin: vars.$space-lg * 2 auto;
+  background: vars.$color-bg;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.header {
+  padding: vars.$space-lg;
+}
+.title { 
+    font-size: 1.5rem;
+ }
+
+.location { 
+    color: vars.$color-muted; 
+    margin-top: 0.25rem; 
+}
+
+.imageWrap img { 
+    width: 100%; 
+    object-fit: cover; 
+    aspect-ratio: 16 / 9;
+    display: block; 
+}
+.body { 
+    padding: vars.$space-lg; 
+    display: grid; 
+    gap: 1rem; 
+}
+.description { 
+    color: vars.$color-text; 
+}
+.services { 
+    display: flex; 
+    gap: .75rem; 
+    flex-wrap: wrap; 
+    margin-top: .5rem;
+}
+.serviceItem { 
+    background: vars.$color-surface; 
+    padding: .4rem .6rem; 
+    border-radius: .5rem; 
+    font-size: .9rem; 
+}
+.priceBlock { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding-top: .5rem; 
+    border-top: 1px solid vars.$color-muted-light; 
+}
+.dates { 
+    color: vars.$color-muted; 
+}
+.price { 
+    font-weight: 700; 
+    font-size: 1.2rem; 
+}

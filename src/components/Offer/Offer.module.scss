@@ -1,0 +1,62 @@
+@use "../../styles/variables" as vars;
+
+.media { 
+    width: 100%; 
+    overflow: hidden; 
+}
+.media img { 
+    width: 100%; 
+    aspect-ratio: 16 / 9;
+    object-fit: cover; 
+    display: block; 
+}
+.meta { 
+    display: flex; 
+    flex-direction: column; 
+}
+.title { 
+    font-weight: 700; 
+    font-size: 1rem; 
+}
+.location { 
+    color: vars.$color-muted; 
+    font-size: .95rem; 
+}
+.datesPrice { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    width: 100%;
+    margin-top: .5rem; 
+}
+.dates { 
+    color: vars.$color-muted; 
+}
+.price { 
+    font-weight: 700; 
+}
+.services { 
+    display: flex; 
+    gap: .5rem; 
+    flex-wrap: wrap; 
+    margin-top: .5rem; 
+}
+.serviceItem { 
+    background: vars.$color-surface; 
+    padding: .3rem .5rem; 
+    border-radius: .5rem; 
+    font-size: .85rem; 
+}
+.actions { 
+    margin-top: .75rem; 
+}
+.link { 
+    color: vars.$color-links; 
+    text-decoration: none; 
+}
+.linkButton { 
+    display: inline-flex; 
+    padding: .4rem .6rem; 
+    background: vars.$color-muted-light; 
+    border-radius: .5rem; 
+}

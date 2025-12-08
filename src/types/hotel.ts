@@ -6,4 +6,6 @@ export type Hotel = {
 	cityName: string;
 	countryId: string;
 	countryName: string;
+	description?: string;
+	services?: Record<string, string>;
 };

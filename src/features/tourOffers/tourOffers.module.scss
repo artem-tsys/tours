@@ -1,6 +1,8 @@
+@use "../../styles/variables" as vars;
+
 .container {
   max-width: 700px;
-  padding: var(--offset-lg);
+  padding: vars.$space-lg;
   margin: 0 auto;
   display: grid;
   gap: 1rem;
@@ -13,7 +15,7 @@
 @media screen and (max-width: 520px) {
   .container {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--offset-lg) 0;
+    padding: vars.$space-lg 0;
   }
 }
 
@@ -55,7 +57,7 @@
 }
 
 .meta {
-  color: #666;
+  color: vars.$color-muted;
   font-size: 0.9rem;
 }
 
@@ -68,7 +70,7 @@
 }
 
 .link {
-  color: #0077ff;
+  color: vars.$color-links;
   text-decoration: none;
 }
 

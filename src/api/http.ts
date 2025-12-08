@@ -5,6 +5,8 @@ export const http = {
 	searchGeo: mockApi.searchGeo,
 	getHotels: mockApi.getHotels,
 	startSearchPrices: mockApi.startSearchPrices,
-	getSearchPrices: mockApi.getSearchPrices
+	getSearchPrices: mockApi.getSearchPrices,
+	getHotel: mockApi.getHotel,
+	getPrice: mockApi.getPrice,
 }
 

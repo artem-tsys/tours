@@ -2,13 +2,6 @@
 @use "./variables.scss";
 @use "./mixins.scss";
 
-:root {
-  --color-bg: #{variables.$color-bg};
-  --color-text: #{variables.$color-text};
-  --color-links: #{variables.$color-links};
-  --offset-lg: #{variables.$offset-lg};
-}
-
 html {
   font-size: #{variables.$base-font-size};
   box-sizing: border-box;
