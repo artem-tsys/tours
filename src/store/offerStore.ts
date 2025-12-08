@@ -4,6 +4,7 @@ import type { Hotel } from "../types/geo.ts";
 import type { PriceOffer } from "../types/price.ts";
 import { fetchTours } from "../features/searchTour/helpers/fetchTours.ts";
 import { queryClient } from '../queryClient';
+import { hasActiveSearch, cancelActiveSearch } from '../api/searchManager';
 
 export type OffersState = {
 	data: PriceOffer[];
@@ -32,6 +33,14 @@ const useOfferStore = create<OffersState>((set, get) => ({
 	fetchOffers: async (id) => {
 		if (get().previousId === id) return;
 		set({ isLoading: true, errorMessage: null, previousId: id });
+
+		if (hasActiveSearch()) {
+			try {
+				await cancelActiveSearch();
+			} catch {
+				// ignore cancellation errors
+			}
+		}
 
 		try {
 			const hotels = await queryClient.fetchQuery<Record<string, Hotel>>({

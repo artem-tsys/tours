@@ -4,6 +4,7 @@ export interface InputRendererProps {
 	value?: string;
 	onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
 	onFocus?: (e?: FocusEvent<HTMLInputElement>) => void;
+	onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
 export interface OptionsRendererProps<T> {

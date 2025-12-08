@@ -6,6 +6,7 @@ import Input from '../../components/Input/Input';
 import GeoOptions from './DropdownContent/DropdownGeoContent';
 import type { Geo } from '../../types/geo';
 import useSearchStore from '../../store/searchStore.ts';
+import useOfferStore from '../../store/offerStore.ts';
 import { getCountyId } from "./helpers/getCountyId.ts";
 import getGeoByType from "./helpers/getGeoByType.ts";
 import styles from './searchTour.module.scss';
@@ -17,6 +18,8 @@ export function SearchTour({ onSubmit }: { onSubmit: (countryId: string) => Prom
 	const setGeo = useSearchStore((s) => s.setGeo);
 	const setSearch = useSearchStore((s) => s.setSearch);
 	const setSelect = useSearchStore((s) => s.setSelect);
+
+	const isLoading = useOfferStore((s) => s.isLoading);
 
 	const refInput = useRef<HTMLInputElement>(null);
 	
@@ -44,27 +47,27 @@ export function SearchTour({ onSubmit }: { onSubmit: (countryId: string) => Prom
 	};
 	
 	return (
-			<form onSubmit={handleSubmit} className={styles["search-form"]}>
-				<Dropdown<Geo>
-					value={search}
-					onChange={handleChange}
-					onSelect={handleSelect}
-					onFocus={handleFocus}
-					renderInput={(props) => (
-						<Input
-							ref={refInput}
-							type="text"
-							name="search"
-							ariaLabel="Пошук напрямку"
-							placeholder="Куди хочете поїхати?"
-							value={props.value}
-							onFocus={props.onFocus}
-							onChange={props.onChange}
-						/>
-					)}
-					renderOptions={(props) => <GeoOptions values={geo} onSelect={props.onSelect} />}
-				/>
-				<Button type={'submit'} >Знайти</Button>
-			</form>
+		<form onSubmit={handleSubmit} className={styles["search-form"]} >
+			<Dropdown<Geo>
+				value={search}
+				onChange={handleChange}
+				onSelect={handleSelect}
+				onFocus={handleFocus}
+				renderInput={(props) => (
+					<Input
+						ref={refInput}
+						type="text"
+						name="search"
+						ariaLabel="Пошук напрямку"
+						placeholder="Куди хочете поїхати?"
+						value={props.value}
+						onFocus={props.onFocus}
+						onChange={props.onChange}
+					/>
+				)}
+				renderOptions={(props) => <GeoOptions values={geo} onSelect={props.onSelect} />}
+			/>
+			<Button type={'submit'} disabled={isLoading}>Знайти</Button>
+		</form>
 	);
 }

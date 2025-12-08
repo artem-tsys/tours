@@ -1,4 +1,4 @@
-import * as mockApi from './api';
+import * as mockApi from './api.js';
 
 export const http = {
 	getCountries: mockApi.getCountries,
@@ -6,6 +6,7 @@ export const http = {
 	getHotels: mockApi.getHotels,
 	startSearchPrices: mockApi.startSearchPrices,
 	getSearchPrices: mockApi.getSearchPrices,
+	stopSearchPrices: mockApi.stopSearchPrices,
 	getHotel: mockApi.getHotel,
 	getPrice: mockApi.getPrice,
 }

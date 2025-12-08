@@ -9,14 +9,21 @@ interface Props {
 
 export default function DropdownGeoContent({ values, onSelect }: Props) {
   if (!values.length) return 'нічого не знайдено';
+  
 	return (
       <>
         {values.map((item) => (
-          <div
+          <button
             key={item.id}
+            type="button"
             className={styles["dropdown-item"]}
+            role="option"
+            aria-label={item.name}
             onMouseDown={(e) => {
               e.preventDefault();
+              onSelect(item);
+            }}
+            onClick={() => {
               onSelect(item);
             }}
           >
@@ -24,7 +31,7 @@ export default function DropdownGeoContent({ values, onSelect }: Props) {
               { getIcon(item) }
             </span>
             <span className={styles.name}>{item.name}</span>
-          </div>
+          </button>
         ))}
       </>
     );

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChangeEvent } from "react";
+import { useCallback, useRef, useState } from "react";
+import type { ChangeEvent, FocusEvent } from "react";
 import type { DropdownProps } from './types';
 import cn from "clsx";
 import styles from './Dropdown.module.scss';
@@ -15,24 +15,12 @@ function Dropdown<T>({
 }: DropdownProps<T>) {
 	const [open, setOpen] = useState(false);
 	const wrapperRef = useRef<HTMLDivElement | null>(null);
+	const optionsRef = useRef<HTMLDivElement | null>(null);
 
 	const handleFocus = () => {
 		onFocus?.(value)
 		setOpen(true);
 	};
-
-	useEffect(() => {
-		function onDocClick(e: MouseEvent) {
-			if (!wrapperRef.current) return;
-			const contains = wrapperRef.current.contains(e.target as Node);
-			if (!contains) {
-				setOpen(false);
-			}
-		}
-
-		document.addEventListener('mousedown', onDocClick);
-		return () => document.removeEventListener('mousedown', onDocClick);
-	}, []);
 
 	const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
 		onChange?.(e.target.value);
@@ -45,6 +33,15 @@ function Dropdown<T>({
 		}
 	}, [onSelect]);
 
+	const handleOptionsBlur = (e: FocusEvent<HTMLDivElement>) => {
+		const related = e.relatedTarget as Node | null;
+		if (!optionsRef.current) return;
+		// if the newly focused element is outside the options container -> close
+		if (!related || !optionsRef.current.contains(related)) {
+			setOpen(false);
+		}
+	};
+
 	return <div
 			className={cn(
 				styles.container,
@@ -53,12 +50,15 @@ function Dropdown<T>({
 			ref={wrapperRef}
 		>
 		<div className={styles.head}>
-			{renderInput({ value, onFocus: handleFocus, onChange: handleChange })}
+			{renderInput({ value, onFocus: handleFocus, onChange: handleChange})}
 		</div>
 		<div className={cn(
 			styles.options,
 			{[styles["content-open"]]: open}
-		)}>
+		)}
+			ref={optionsRef}
+			onBlur={handleOptionsBlur}
+		>
 			{open && renderOptions({ onSelect: handleOptionSelect })}
 		</div>
 	</div>;
